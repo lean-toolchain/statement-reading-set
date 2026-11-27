@@ -1,0 +1,640 @@
+{
+  "inputs": {
+    "config_sha256": "ad6abbb0c83d61898f3a1f5715f0347665d4f43a5504873127186923d6ccc59b",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "toolchain": "4.36.0"
+  },
+  "results": [
+    {
+      "axioms": [],
+      "folded": [
+        {
+          "count": 31,
+          "decls": [
+            "Add",
+            "Eq",
+            "Equivalence",
+            "False",
+            "HAdd",
+            "LE",
+            "List",
+            "List.Mem",
+            "List.Nodup",
+            "List.Pairwise",
+            "List.Perm",
+            "List.instMembership",
+            "List.isSetoid",
+            "Membership",
+            "Nat",
+            "Nat.add",
+            "Nat.le",
+            "Ne",
+            "Not",
+            "OfNat",
+            "PProd",
+            "Quot",
+            "Quot.lift",
+            "Quot.liftOn",
+            "Quotient",
+            "Setoid",
+            "instAddNat",
+            "instHAdd",
+            "instLENat",
+            "instOfNatNat",
+            "outParam"
+          ],
+          "source": "trusted:core"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:LeanSearchClient"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:Qq"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:aesop"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:batteries"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:importGraph"
+        },
+        {
+          "count": 3,
+          "decls": [
+            "Finset",
+            "Multiset",
+            "Multiset.Nodup"
+          ],
+          "source": "trusted:mathlib"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:plausible"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:proofwidgets"
+        },
+        {
+          "count": 1,
+          "decls": [
+            {
+              "identical_source": "trusted:mathlib",
+              "identical_to": "Finset.card",
+              "name": "MathlibReuse.size"
+            }
+          ],
+          "source": "identical"
+        }
+      ],
+      "read": [],
+      "root": "MathlibReuse.size_le",
+      "root_statement": {
+        "file": "/MathlibReuse/Basic.lean",
+        "range": {
+          "end": {
+            "col": 69,
+            "line": 23
+          },
+          "start": {
+            "col": 0,
+            "line": 23
+          }
+        },
+        "type_pp": "∀ (s : Finset ℕ), MathlibReuse.size s ≤ MathlibReuse.size s + 1"
+      },
+      "summary": {
+        "closure_decls": 35,
+        "closure_lines": 400,
+        "ratio": 0,
+        "read_decls": 0,
+        "read_lines": 0
+      },
+      "warnings": [
+        {
+          "code": "reuse-identical",
+          "message": "the statement uses a definition identical to Finset.card; replacing it saves 2 lines",
+          "related": "Finset.card"
+        }
+      ]
+    },
+    {
+      "axioms": [],
+      "folded": [
+        {
+          "count": 4,
+          "decls": [
+            "Eq",
+            "Nat",
+            "OfNat",
+            "instOfNatNat"
+          ],
+          "source": "trusted:core"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:LeanSearchClient"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:Qq"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:aesop"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:batteries"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:importGraph"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:mathlib"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:plausible"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:proofwidgets"
+        },
+        {
+          "count": 1,
+          "decls": [
+            {
+              "identical_source": "trusted:core",
+              "identical_to": "Function.comp",
+              "name": "MathlibReuse.compose"
+            }
+          ],
+          "source": "identical"
+        }
+      ],
+      "read": [],
+      "root": "MathlibReuse.compose_apply",
+      "root_statement": {
+        "file": "/MathlibReuse/Basic.lean",
+        "range": {
+          "end": {
+            "col": 68,
+            "line": 25
+          },
+          "start": {
+            "col": 0,
+            "line": 25
+          }
+        },
+        "type_pp": "∀ (f g : ℕ → ℕ), MathlibReuse.compose f g 0 = f (g 0)"
+      },
+      "summary": {
+        "closure_decls": 5,
+        "closure_lines": 77,
+        "ratio": 0,
+        "read_decls": 0,
+        "read_lines": 0
+      },
+      "warnings": [
+        {
+          "code": "reuse-identical",
+          "message": "the statement uses a definition identical to Function.comp; replacing it saves 2 lines",
+          "related": "Function.comp"
+        }
+      ]
+    },
+    {
+      "axioms": [],
+      "folded": [
+        {
+          "count": 35,
+          "decls": [
+            "Add",
+            "Eq",
+            "Equivalence",
+            "False",
+            "HAdd",
+            "LE",
+            "List",
+            "List.Mem",
+            "List.Nodup",
+            "List.Pairwise",
+            "List.Perm",
+            "List.instMembership",
+            "List.isSetoid",
+            "List.length",
+            "Membership",
+            "Nat",
+            "Nat.add",
+            "Nat.le",
+            "Ne",
+            "Not",
+            "OfNat",
+            "PProd",
+            "PUnit",
+            "Quot",
+            "Quot.lift",
+            "Quot.liftOn",
+            "Quotient",
+            "Setoid",
+            "Unit",
+            "Unit.unit",
+            "instAddNat",
+            "instHAdd",
+            "instLENat",
+            "instOfNatNat",
+            "outParam"
+          ],
+          "source": "trusted:core"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:LeanSearchClient"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:Qq"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:aesop"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:batteries"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:importGraph"
+        },
+        {
+          "count": 4,
+          "decls": [
+            "Finset",
+            "Multiset",
+            "Multiset.Nodup",
+            "Multiset.card"
+          ],
+          "source": "trusted:mathlib"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:plausible"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:proofwidgets"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "identical"
+        }
+      ],
+      "read": [
+        {
+          "annotations": [],
+          "docstring": "Almost `Finset.card`: off by one token.",
+          "file": "/MathlibReuse/Basic.lean",
+          "kind": "def",
+          "lines": 2,
+          "module": "MathlibReuse.Basic",
+          "name": "MathlibReuse.sizePlus",
+          "private": false,
+          "range": {
+            "end": {
+              "col": 68,
+              "line": 18
+            },
+            "start": {
+              "col": 0,
+              "line": 17
+            }
+          },
+          "source": "/-- Almost `Finset.card`: off by one token. -/\ndef sizePlus {α : Type*} (s : Finset α) : ℕ := Multiset.card s.1 + 0",
+          "struct_hash": "8e33cf6c5dac5b7431c856486c0b0bc28a641b9080071c0eb2325d65303f711d",
+          "suggestions": [],
+          "used_by": [
+            "MathlibReuse.sizePlus_le"
+          ],
+          "warnings": []
+        }
+      ],
+      "root": "MathlibReuse.sizePlus_le",
+      "root_statement": {
+        "file": "/MathlibReuse/Basic.lean",
+        "range": {
+          "end": {
+            "col": 81,
+            "line": 27
+          },
+          "start": {
+            "col": 0,
+            "line": 27
+          }
+        },
+        "type_pp": "∀ (s : Finset ℕ), MathlibReuse.sizePlus s ≤ MathlibReuse.sizePlus s + 1"
+      },
+      "summary": {
+        "closure_decls": 40,
+        "closure_lines": 443,
+        "ratio": 0.00451,
+        "read_decls": 1,
+        "read_lines": 2
+      },
+      "warnings": []
+    },
+    {
+      "axioms": [],
+      "folded": [
+        {
+          "count": 20,
+          "decls": [
+            "And",
+            "Dvd",
+            "Eq",
+            "Exists",
+            "HMul",
+            "LE",
+            "Mul",
+            "Nat",
+            "Nat.add",
+            "Nat.instDvd",
+            "Nat.le",
+            "Nat.mul",
+            "OfNat",
+            "Or",
+            "PProd",
+            "instHMul",
+            "instLENat",
+            "instMulNat",
+            "instOfNatNat",
+            "outParam"
+          ],
+          "source": "trusted:core"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:LeanSearchClient"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:Qq"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:aesop"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:batteries"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:importGraph"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:mathlib"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:plausible"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:proofwidgets"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "identical"
+        }
+      ],
+      "read": [
+        {
+          "annotations": [],
+          "docstring": "Same last name as `Nat.Prime`, different definition.",
+          "file": "/MathlibReuse/Basic.lean",
+          "kind": "def",
+          "lines": 2,
+          "module": "MathlibReuse.Basic",
+          "name": "MathlibReuse.Prime",
+          "private": false,
+          "range": {
+            "end": {
+              "col": 62,
+              "line": 21
+            },
+            "start": {
+              "col": 0,
+              "line": 20
+            }
+          },
+          "source": "/-- Same last name as `Nat.Prime`, different definition. -/\ndef Prime (p : ℕ) : Prop := 2 ≤ p ∧ ∀ m, m ∣ p → m = 1 ∨ m = p",
+          "struct_hash": "ae51a090096f42d29809efaba14f11b45c03c9f8a7369d9ecad08ddd5a237eb2",
+          "suggestions": [],
+          "used_by": [
+            "MathlibReuse.prime_two"
+          ],
+          "warnings": [
+            {
+              "code": "name-clash",
+              "message": "same name as Nat.Prime (mathlib) but a different definition",
+              "related": "Nat.Prime"
+            }
+          ]
+        }
+      ],
+      "root": "MathlibReuse.prime_two",
+      "root_statement": {
+        "file": "/MathlibReuse/Basic.lean",
+        "range": {
+          "end": {
+            "col": 7,
+            "line": 30
+          },
+          "start": {
+            "col": 0,
+            "line": 29
+          }
+        },
+        "type_pp": "MathlibReuse.Prime 2"
+      },
+      "summary": {
+        "closure_decls": 21,
+        "closure_lines": 225,
+        "ratio": 0.00889,
+        "read_decls": 1,
+        "read_lines": 2
+      },
+      "warnings": []
+    },
+    {
+      "axioms": [],
+      "folded": [
+        {
+          "count": 35,
+          "decls": [
+            "Add",
+            "Eq",
+            "Equivalence",
+            "False",
+            "HAdd",
+            "LE",
+            "List",
+            "List.Mem",
+            "List.Nodup",
+            "List.Pairwise",
+            "List.Perm",
+            "List.instMembership",
+            "List.isSetoid",
+            "List.length",
+            "Membership",
+            "Nat",
+            "Nat.add",
+            "Nat.le",
+            "Ne",
+            "Not",
+            "OfNat",
+            "PProd",
+            "PUnit",
+            "Quot",
+            "Quot.lift",
+            "Quot.liftOn",
+            "Quotient",
+            "Setoid",
+            "Unit",
+            "Unit.unit",
+            "instAddNat",
+            "instHAdd",
+            "instLENat",
+            "instOfNatNat",
+            "outParam"
+          ],
+          "source": "trusted:core"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:LeanSearchClient"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:Qq"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:aesop"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:batteries"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:importGraph"
+        },
+        {
+          "count": 5,
+          "decls": [
+            "Finset",
+            "Finset.card",
+            "Multiset",
+            "Multiset.Nodup",
+            "Multiset.card"
+          ],
+          "source": "trusted:mathlib"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:plausible"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:proofwidgets"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "identical"
+        }
+      ],
+      "read": [],
+      "root": "MathlibReuse.card_le",
+      "root_statement": {
+        "file": "/MathlibReuse/Basic.lean",
+        "range": {
+          "end": {
+            "col": 69,
+            "line": 32
+          },
+          "start": {
+            "col": 0,
+            "line": 32
+          }
+        },
+        "type_pp": "∀ (s : Finset ℕ), s.card ≤ s.card + 1"
+      },
+      "summary": {
+        "closure_decls": 40,
+        "closure_lines": 446,
+        "ratio": 0,
+        "read_decls": 0,
+        "read_lines": 0
+      },
+      "warnings": []
+    }
+  ],
+  "schema": "srs/reading-set@1",
+  "tool": {
+    "name": "srs",
+    "version": "0.1.0"
+  }
+}

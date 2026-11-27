@@ -1,0 +1,54 @@
+name: Statement Reading Set
+description: Comment the change in reading cost of representative theorems on a pull request.
+inputs:
+  config:
+    description: Path to srs.toml (must list [ci].theorems)
+    default: srs.toml
+  comment:
+    description: Write/update a PR comment
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - name: Install elan
+      shell: bash
+      run: |
+        curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+    - name: Cache srs trusted index
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/srs
+        key: srs-index-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+    - name: Reading sets (base and head)
+      shell: bash
+      env:
+        CONFIG: ${{ inputs.config }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: |
+        set -euo pipefail
+        SRS="${{ github.action_path }}/bin/srs"
+        THMS=$(sed -n '/^\[ci\]/,/^\[/p' "$CONFIG" | sed -n 's/^theorems *= *\[\(.*\)\]/\1/p' | tr -d '",')
+        FAIL_LINES=$(sed -n '/^\[ci\]/,/^\[/p' "$CONFIG" | sed -n 's/^fail_over_lines *= *\([0-9]*\)/\1/p')
+        lake exe cache get >/dev/null 2>&1 || true
+        "$SRS" read $THMS --config "$CONFIG" --format json --out "$RUNNER_TEMP/head.json"
+        git worktree add "$RUNNER_TEMP/base" "$BASE_SHA"
+        ( cd "$RUNNER_TEMP/base" && (lake exe cache get >/dev/null 2>&1 || true) && \
+          "$SRS" read $THMS --config "$GITHUB_WORKSPACE/$CONFIG" --format json --out "$RUNNER_TEMP/base.json" ) \
+          || echo '{"schema":"srs/reading-set@1","tool":{},"inputs":{"repo":"","commit":"","toolchain":"","mathlib_commit":null,"config_sha256":""},"results":[]}' > "$RUNNER_TEMP/base.json"
+        set +e
+        "$SRS" diff "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json" --format md \
+          ${FAIL_LINES:+--fail-over-lines $FAIL_LINES} > "$RUNNER_TEMP/srs-comment.md"
+        echo "SRS_EXIT=$?" >> "$GITHUB_ENV"
+    - name: PR comment
+      if: ${{ inputs.comment == 'true' && github.event_name == 'pull_request' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh pr comment "${{ github.event.pull_request.number }}" --body-file "$RUNNER_TEMP/srs-comment.md" --edit-last \
+          || gh pr comment "${{ github.event.pull_request.number }}" --body-file "$RUNNER_TEMP/srs-comment.md"
+    - name: Threshold
+      shell: bash
+      run: exit "${SRS_EXIT:-0}"
+# Required permission in the calling workflow: pull-requests: write

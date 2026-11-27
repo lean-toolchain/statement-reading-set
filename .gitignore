@@ -1,0 +1,18 @@
+# Lake build output and dependency checkouts (root and examples workspace)
+.lake/
+*.olean
+*.ilean
+
+# srs output
+/out/
+reading-set*.html
+*.reading-set.json
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# never commit secrets
+.env

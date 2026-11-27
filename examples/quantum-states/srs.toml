@@ -1,0 +1,2 @@
+[ci]
+theorems = ["QuantumStates.entropy_nonneg", "QuantumStates.mix_le_one", "QuantumStates.log_one_eq"]

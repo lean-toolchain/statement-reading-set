@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Mathlib checkout and srs trusted index
+        uses: actions/cache@v4
+        with:
+          path: |
+            examples/.lake/packages
+            ~/.cache/srs
+          key: deps-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'examples/lake-manifest.json') }}-${{ hashFiles('StatementReadingSet/StructHash.lean') }}
+          restore-keys: |
+            deps-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'examples/lake-manifest.json') }}-
+
+      - name: Build srs
+        run: lake build
+
+      - name: Unit tests
+        run: lake env lean test/Unit.lean
+
+      - name: Fetch Mathlib build cache
+        working-directory: examples
+        run: lake exe cache get
+
+      - name: Acceptance tests (examples/fixture)
+        run: test/run.sh
+
+      - name: Example regression (examples/*/expected.json)
+        run: test/regress.sh
+
+      - name: Wrapper smoke test (bin/srs)
+        run: test/smoke.sh

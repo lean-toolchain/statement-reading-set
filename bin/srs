@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# srs — Statement Reading Set.
+# Run from the root of a target Lean repository. The target is never modified (apart from its own
+# build output): a temporary Lake workspace requires the target (path) and this tool, builds both
+# with the target's toolchain, then runs `srs-core`.
+set -euo pipefail
+
+SRS_HOME="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TARGET="${SRS_TARGET:-$(pwd)}"
+SUPPORTED_TOOLCHAINS=("$(cat "$SRS_HOME/lean-toolchain")")
+
+die() { echo "srs: $2" >&2; exit "$1"; }
+
+cmd="${1:-}"
+case "$cmd" in
+  diff)
+    # pure JSON comparison: no target needed
+    (cd "$SRS_HOME" && lake build srs-core >/dev/null) || die 4 "failed to build srs-core"
+    exec "$SRS_HOME/.lake/build/bin/srs-core" "$@" ;;
+  read|index-trusted) ;;
+  ""|-h|--help) exec "$SRS_HOME/.lake/build/bin/srs-core" ;;
+  *) die 2 "unknown command '$cmd' (read | diff | index-trusted)" ;;
+esac
+
+[ -f "$TARGET/lean-toolchain" ] || die 2 "no lean-toolchain in $TARGET"
+TC="$(tr -d '[:space:]' < "$TARGET/lean-toolchain")"
+ok=0; for t in "${SUPPORTED_TOOLCHAINS[@]}"; do [ "$t" = "$TC" ] && ok=1; done
+if [ $ok = 0 ]; then
+  echo "srs: unsupported toolchain $TC. Supported:" >&2
+  printf '  %s\n' "${SUPPORTED_TOOLCHAINS[@]}" >&2
+  exit 3
+fi
+
+# target package name and library roots
+PKG=""
+if [ -f "$TARGET/lakefile.toml" ]; then
+  PKG="$(sed -n 's/^name *= *"\(.*\)"/\1/p' "$TARGET/lakefile.toml" | head -1)"
+elif [ -f "$TARGET/lakefile.lean" ]; then
+  PKG="$(sed -n 's/^package *«\{0,1\}\([A-Za-z0-9_]*\)»\{0,1\}.*/\1/p' "$TARGET/lakefile.lean" | head -1)"
+fi
+[ -n "$PKG" ] || die 2 "cannot determine the target package name"
+
+WS="$(mktemp -d "${TMPDIR:-/tmp}/srs-ws.XXXXXX")"
+trap 'rm -rf "$WS"' EXIT
+cp "$TARGET/lean-toolchain" "$WS/"
+cat > "$WS/lakefile.toml" <<TOML
+name = "srs_workspace"
+packagesDir = "$TARGET/.lake/packages"
+
+[[require]]
+name = "$PKG"
+path = "$TARGET"
+
+[[require]]
+name = "StatementReadingSet"
+path = "$SRS_HOME"
+TOML
+
+(cd "$WS" && lake update "$PKG" StatementReadingSet >"$WS/update.log" 2>&1) \
+  || { cat "$WS/update.log" >&2; die 4 "lake could not resolve the workspace"; }
+# Build only the modules that declare the requested names (found by a source search on the
+# last name component). Fall back to building the whole target when nothing is found or the
+# caller passed --import.
+find_modules() {
+  local names=() skip=0 a
+  for a in "${@:2}"; do
+    if [ $skip = 1 ]; then skip=0; continue; fi
+    case "$a" in
+      --no-notation|--rebuild|--no-color) ;;
+      --*) skip=1 ;;
+      *) names+=("$a") ;;
+    esac
+  done
+  local n last
+  for n in "${names[@]}"; do
+    last="${n##*.}"
+    last="${last//\'/\\\'}"
+    grep -rlE --include='*.lean' \
+      "^[[:space:]]*(@\[[^]]*\][[:space:]]*)*((private|protected|noncomputable|partial|unsafe|nonrec)[[:space:]]+)*(theorem|lemma|def|abbrev|instance|structure|class|inductive|axiom|opaque)[[:space:]]+[^[:space:]]*${last}([[:space:]]|$|:)" \
+      "$TARGET" --exclude-dir=.lake 2>/dev/null || true
+  done | sort -u | while IFS= read -r f; do
+    local rel="${f#"$TARGET"/}" best="" d
+    # module names are relative to the library's srcDir
+    for d in "${SRC_DIRS[@]}"; do
+      if [[ "$rel" == "$d/"* ]] && [ ${#d} -gt ${#best} ]; then best="$d"; fi
+    done
+    [ -n "$best" ] && rel="${rel#"$best"/}"
+    rel="${rel%.lean}"; echo "${rel//\//.}"
+  done
+}
+SRC_DIRS=()
+for lf in "$TARGET/lakefile.toml" "$TARGET/lakefile.lean"; do
+  [ -f "$lf" ] || continue
+  while IFS= read -r d; do d="${d#./}"; d="${d%/}"; [ -n "$d" ] && [ "$d" != "." ] && SRC_DIRS+=("$d"); done \
+    < <(sed -n 's/^[[:space:]]*srcDir[[:space:]]*:\{0,1\}=[[:space:]]*"\([^"]*\)".*/\1/p' "$lf")
+done
+MODS=()
+if [[ " $* " != *" --import "* ]]; then
+  while IFS= read -r m; do [ -n "$m" ] && MODS+=("$m"); done < <(find_modules "$@")
+fi
+if [ ${#MODS[@]} -gt 0 ]; then
+  (cd "$TARGET" && lake build "${MODS[@]}" >"$WS/build.log" 2>&1) \
+    || { tail -40 "$WS/build.log" >&2; die 4 "target build failed"; }
+  IMPORT_ARGS=(--import "$(IFS=,; echo "${MODS[*]}")")
+else
+  (cd "$TARGET" && lake build >"$WS/build.log" 2>&1) \
+    || { tail -40 "$WS/build.log" >&2; die 4 "target build failed"; }
+  IMPORT_ARGS=()
+fi
+(cd "$WS" && lake build srs-core >"$WS/build-srs.log" 2>&1) \
+  || { tail -40 "$WS/build-srs.log" >&2; die 4 "srs-core build failed"; }
+
+COMMIT="$(git -C "$TARGET" rev-parse HEAD 2>/dev/null || echo unknown)"
+# resolve relative --out/--config against the caller's directory
+args=()
+prev=""
+for a in "$@"; do
+  if [ "$prev" = "--out" ] && [[ "$a" != /* ]]; then a="$(pwd)/$a"; fi
+  args+=("$a"); prev="$a"
+done
+cd "$WS"
+exec lake exe srs-core "${args[@]}" ${IMPORT_ARGS[@]+"${IMPORT_ARGS[@]}"} --repo "$TARGET" --workspace "$TARGET" --commit "$COMMIT"

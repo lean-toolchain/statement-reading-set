@@ -1,0 +1,2 @@
+# declarations already reviewed in this repository
+OrderSynonyms.Reviewed

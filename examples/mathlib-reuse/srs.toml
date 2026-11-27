@@ -1,0 +1,2 @@
+[ci]
+theorems = ["MathlibReuse.size_le", "MathlibReuse.compose_apply", "MathlibReuse.sizePlus_le", "MathlibReuse.prime_two", "MathlibReuse.card_le"]

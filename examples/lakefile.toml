@@ -1,0 +1,30 @@
+# Verification workspace: every example is built against the current implementation (path "..").
+name = "Examples"
+defaultTargets = ["Fixture", "QuantumStates", "OrderSynonyms", "MathlibReuse"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "StatementReadingSet"
+path = ".."
+
+# Acceptance fixtures (test/run.sh)
+[[lean_lib]]
+name = "Fixture"
+srcDir = "fixture"
+
+# Example projects (test/regress.sh)
+[[lean_lib]]
+name = "QuantumStates"
+srcDir = "quantum-states"
+
+[[lean_lib]]
+name = "OrderSynonyms"
+srcDir = "order-synonyms"
+
+[[lean_lib]]
+name = "MathlibReuse"
+srcDir = "mathlib-reuse"

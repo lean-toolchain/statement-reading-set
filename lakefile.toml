@@ -1,0 +1,11 @@
+name = "StatementReadingSet"
+version = "0.1.0"
+defaultTargets = ["srs-core"]
+
+[[lean_lib]]
+name = "StatementReadingSet"
+
+[[lean_exe]]
+name = "srs-core"
+root = "Main"
+supportInterpreter = true

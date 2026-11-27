@@ -1,0 +1,7 @@
+[[trust.sources]]
+name = "reviewed in this repo"
+enabled = true
+names_file = "reviewed.txt"
+
+[ci]
+theorems = ["OrderSynonyms.rev_total", "OrderSynonyms.special_three", "OrderSynonyms.level_ne", "OrderSynonyms.reviewed_ten"]

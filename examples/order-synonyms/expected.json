@@ -1,0 +1,613 @@
+{
+  "inputs": {
+    "config_sha256": "fb8337488811f5d1df7335fc51b4177411403a0da8facea92b68cd46b7298302",
+    "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "toolchain": "4.36.0"
+  },
+  "results": [
+    {
+      "axioms": [],
+      "folded": [
+        {
+          "count": 5,
+          "decls": [
+            "LE",
+            "Nat",
+            "Nat.le",
+            "Or",
+            "instLENat"
+          ],
+          "source": "trusted:core"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:LeanSearchClient"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:Qq"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:aesop"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:batteries"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:importGraph"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:mathlib"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:plausible"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:proofwidgets"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "user:reviewed in this repo"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "identical"
+        }
+      ],
+      "read": [
+        {
+          "annotations": [],
+          "docstring": "The reversed order on a type. Structurally equal to `Id`, but carries its own instance.",
+          "file": "/OrderSynonyms/Basic.lean",
+          "kind": "def",
+          "lines": 2,
+          "module": "OrderSynonyms.Basic",
+          "name": "OrderSynonyms.Rev",
+          "private": false,
+          "range": {
+            "end": {
+              "col": 25,
+              "line": 11
+            },
+            "start": {
+              "col": 0,
+              "line": 10
+            }
+          },
+          "source": "/-- The reversed order on a type. Structurally equal to `Id`, but carries its own instance. -/\ndef Rev (α : Type u) := α",
+          "struct_hash": "44eb0b5639b423ae0790d989f33863540f99112e9b7bb545a1072bd86c98bcdf",
+          "suggestions": [],
+          "used_by": [
+            "OrderSynonyms.instLERev",
+            "OrderSynonyms.rev_total"
+          ],
+          "warnings": []
+        },
+        {
+          "annotations": [],
+          "docstring": null,
+          "file": "/OrderSynonyms/Basic.lean",
+          "kind": "instance",
+          "lines": 1,
+          "module": "OrderSynonyms.Basic",
+          "name": "OrderSynonyms.instLERev",
+          "private": false,
+          "range": {
+            "end": {
+              "col": 72,
+              "line": 13
+            },
+            "start": {
+              "col": 0,
+              "line": 13
+            }
+          },
+          "source": "instance (α : Type u) [LE α] : LE (Rev α) := ⟨fun a b => @LE.le α _ b a⟩",
+          "struct_hash": "af17f175da30950683714348573f5116f88e7575bd085b2993076422f00dd1d0",
+          "suggestions": [],
+          "used_by": [
+            "OrderSynonyms.rev_total"
+          ],
+          "warnings": []
+        }
+      ],
+      "root": "OrderSynonyms.rev_total",
+      "root_statement": {
+        "file": "/OrderSynonyms/Basic.lean",
+        "range": {
+          "end": {
+            "col": 7,
+            "line": 17
+          },
+          "start": {
+            "col": 0,
+            "line": 15
+          }
+        },
+        "type_pp": "∀ (a b : OrderSynonyms.Rev ℕ), a ≤ b ∨ b ≤ a"
+      },
+      "summary": {
+        "closure_decls": 7,
+        "closure_lines": 51,
+        "ratio": 0.05882,
+        "read_decls": 2,
+        "read_lines": 3
+      },
+      "warnings": []
+    },
+    {
+      "axioms": [],
+      "folded": [
+        {
+          "count": 5,
+          "decls": [
+            "Eq",
+            "Nat",
+            "OfNat",
+            "Or",
+            "instOfNatNat"
+          ],
+          "source": "trusted:core"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:LeanSearchClient"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:Qq"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:aesop"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:batteries"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:importGraph"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:mathlib"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:plausible"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:proofwidgets"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "user:reviewed in this repo"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "identical"
+        }
+      ],
+      "read": [
+        {
+          "annotations": [],
+          "docstring": "User definitions whose names look like compiler auxiliaries.",
+          "file": "/OrderSynonyms/Basic.lean",
+          "kind": "def",
+          "lines": 2,
+          "module": "OrderSynonyms.Basic",
+          "name": "OrderSynonyms.eq_three",
+          "private": false,
+          "range": {
+            "end": {
+              "col": 36,
+              "line": 20
+            },
+            "start": {
+              "col": 0,
+              "line": 19
+            }
+          },
+          "source": "/-- User definitions whose names look like compiler auxiliaries. -/\ndef eq_three (n : ℕ) : Prop := n = 3",
+          "struct_hash": "c77f488703ec810d702b1ef87ff63d286040c337a7dd2116068eca046c2b02b3",
+          "suggestions": [],
+          "used_by": [
+            "OrderSynonyms.helper"
+          ],
+          "warnings": []
+        },
+        {
+          "annotations": [],
+          "docstring": null,
+          "file": "/OrderSynonyms/Basic.lean",
+          "kind": "def",
+          "lines": 1,
+          "module": "OrderSynonyms.Basic",
+          "name": "OrderSynonyms._internalish",
+          "private": false,
+          "range": {
+            "end": {
+              "col": 40,
+              "line": 21
+            },
+            "start": {
+              "col": 0,
+              "line": 21
+            }
+          },
+          "source": "def _internalish (n : ℕ) : Prop := n = 4",
+          "struct_hash": "8e11f7fefe58909fc66e36ffba78fd163aaaa79205447354acbcc222eb2b557d",
+          "suggestions": [],
+          "used_by": [
+            "OrderSynonyms.helper"
+          ],
+          "warnings": []
+        },
+        {
+          "annotations": [],
+          "docstring": null,
+          "file": "/OrderSynonyms/Basic.lean",
+          "kind": "def",
+          "lines": 1,
+          "module": "OrderSynonyms.Basic",
+          "name": "OrderSynonyms.helper",
+          "private": true,
+          "range": {
+            "end": {
+              "col": 64,
+              "line": 23
+            },
+            "start": {
+              "col": 0,
+              "line": 23
+            }
+          },
+          "source": "private def helper (n : ℕ) : Prop := eq_three n ∨ _internalish n",
+          "struct_hash": "95b6c170269bac96eb2f89ab49fed4c8c558e6abe2fbded5a5e277f4403cd32b",
+          "suggestions": [],
+          "used_by": [
+            "OrderSynonyms.Special"
+          ],
+          "warnings": []
+        },
+        {
+          "annotations": [],
+          "docstring": "Public wrapper around a private helper.",
+          "file": "/OrderSynonyms/Basic.lean",
+          "kind": "def",
+          "lines": 2,
+          "module": "OrderSynonyms.Basic",
+          "name": "OrderSynonyms.Special",
+          "private": false,
+          "range": {
+            "end": {
+              "col": 38,
+              "line": 26
+            },
+            "start": {
+              "col": 0,
+              "line": 25
+            }
+          },
+          "source": "/-- Public wrapper around a private helper. -/\ndef Special (n : ℕ) : Prop := helper n",
+          "struct_hash": "916f575edb79f2c7ee1c0e1a0d8d129ccfe5735d790e26b98029688052ed55d1",
+          "suggestions": [],
+          "used_by": [
+            "OrderSynonyms.special_three"
+          ],
+          "warnings": []
+        }
+      ],
+      "root": "OrderSynonyms.special_three",
+      "root_statement": {
+        "file": "/OrderSynonyms/Basic.lean",
+        "range": {
+          "end": {
+            "col": 47,
+            "line": 28
+          },
+          "start": {
+            "col": 0,
+            "line": 28
+          }
+        },
+        "type_pp": "OrderSynonyms.Special 3"
+      },
+      "summary": {
+        "closure_decls": 9,
+        "closure_lines": 92,
+        "ratio": 0.06522,
+        "read_decls": 4,
+        "read_lines": 6
+      },
+      "warnings": []
+    },
+    {
+      "axioms": [],
+      "folded": [
+        {
+          "count": 20,
+          "decls": [
+            "BEq",
+            "Bool",
+            "Bool.Reflects",
+            "Decidable",
+            "Decidable.isFalse",
+            "Decidable.isTrue",
+            "DecidableEq",
+            "Eq",
+            "False",
+            "Nat",
+            "Nat.beq",
+            "Nat.decEq",
+            "Not",
+            "PProd",
+            "PUnit",
+            "Unit",
+            "Unit.unit",
+            "dite",
+            "instBEqOfDecidableEq",
+            "instDecidableEqNat"
+          ],
+          "source": "trusted:core"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:LeanSearchClient"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:Qq"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:aesop"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:batteries"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:importGraph"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:mathlib"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:plausible"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:proofwidgets"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "user:reviewed in this repo"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "identical"
+        }
+      ],
+      "read": [
+        {
+          "annotations": [],
+          "docstring": "A small enumeration with derived instances.",
+          "file": "/OrderSynonyms/Basic.lean",
+          "kind": "inductive",
+          "lines": 3,
+          "module": "OrderSynonyms.Basic",
+          "name": "OrderSynonyms.Level",
+          "private": false,
+          "range": {
+            "end": {
+              "col": 22,
+              "line": 32
+            },
+            "start": {
+              "col": 0,
+              "line": 30
+            }
+          },
+          "source": "/-- A small enumeration with derived instances. -/\ninductive Level | low | mid | high\n  deriving DecidableEq",
+          "struct_hash": "94dc3406d5e74c617bb8d7b051cde0cd88c2b91b5954c9eacb61e73c5046c3b3",
+          "suggestions": [],
+          "used_by": [
+            "OrderSynonyms.instDecidableEqLevel",
+            "OrderSynonyms.level_ne"
+          ],
+          "warnings": []
+        },
+        {
+          "annotations": [],
+          "docstring": null,
+          "file": "/OrderSynonyms/Basic.lean",
+          "kind": "instance",
+          "lines": 1,
+          "module": "OrderSynonyms.Basic",
+          "name": "OrderSynonyms.instDecidableEqLevel",
+          "private": false,
+          "range": {
+            "end": {
+              "col": 22,
+              "line": 32
+            },
+            "start": {
+              "col": 11,
+              "line": 32
+            }
+          },
+          "source": "DecidableEq",
+          "struct_hash": "1300c0c484c725c86e803695ab142213bb1403657d9180eac04c5326573a2eb6",
+          "suggestions": [],
+          "used_by": [
+            "OrderSynonyms.level_ne"
+          ],
+          "warnings": []
+        }
+      ],
+      "root": "OrderSynonyms.level_ne",
+      "root_statement": {
+        "file": "/OrderSynonyms/Basic.lean",
+        "range": {
+          "end": {
+            "col": 59,
+            "line": 34
+          },
+          "start": {
+            "col": 0,
+            "line": 34
+          }
+        },
+        "type_pp": "(OrderSynonyms.Level.low == OrderSynonyms.Level.high) = false"
+      },
+      "summary": {
+        "closure_decls": 22,
+        "closure_lines": 245,
+        "ratio": 0.01633,
+        "read_decls": 2,
+        "read_lines": 4
+      },
+      "warnings": []
+    },
+    {
+      "axioms": [],
+      "folded": [
+        {
+          "count": 6,
+          "decls": [
+            "LE",
+            "Nat",
+            "Nat.le",
+            "OfNat",
+            "instLENat",
+            "instOfNatNat"
+          ],
+          "source": "trusted:core"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:LeanSearchClient"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:Qq"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:aesop"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:batteries"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:importGraph"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:mathlib"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:plausible"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "trusted:proofwidgets"
+        },
+        {
+          "count": 1,
+          "decls": [
+            "OrderSynonyms.Reviewed"
+          ],
+          "source": "user:reviewed in this repo"
+        },
+        {
+          "count": 0,
+          "decls": [],
+          "source": "identical"
+        }
+      ],
+      "read": [],
+      "root": "OrderSynonyms.reviewed_ten",
+      "root_statement": {
+        "file": "/OrderSynonyms/Basic.lean",
+        "range": {
+          "end": {
+            "col": 61,
+            "line": 39
+          },
+          "start": {
+            "col": 0,
+            "line": 39
+          }
+        },
+        "type_pp": "OrderSynonyms.Reviewed 10"
+      },
+      "summary": {
+        "closure_decls": 7,
+        "closure_lines": 60,
+        "ratio": 0,
+        "read_decls": 0,
+        "read_lines": 0
+      },
+      "warnings": []
+    }
+  ],
+  "schema": "srs/reading-set@1",
+  "tool": {
+    "name": "srs",
+    "version": "0.1.0"
+  }
+}
