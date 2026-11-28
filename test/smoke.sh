@@ -5,6 +5,13 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 OUT="$(mktemp -d "${TMPDIR:-/tmp}/srs-smoke.XXXXXX")"
 trap 'rm -rf "$OUT"' EXIT
+# bin/srs runs under `set -u`; macOS ships bash 3.2, where expanding an empty array with
+# "${a[@]}" is an error. Every array expansion must use the guarded form ${a[@]+"${a[@]}"}.
+if grep -nE '(^|[^+])"\$\{[A-Za-z_]+\[@\]\}"' "$ROOT/bin/srs" | grep -vE '\[@\]\+"' ; then
+  echo "FAIL bin/srs: unguarded array expansion (breaks on bash 3.2 when the array is empty)"; exit 1
+fi
+echo "PASS bin/srs: array expansions are safe on bash 3.2"
+
 cd "$ROOT/examples"
 SRS="$ROOT/bin/srs"
 
