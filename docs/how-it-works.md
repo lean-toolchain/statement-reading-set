@@ -73,7 +73,7 @@ H(c) = SHA-256( version | kind | #universe params | E(type) | E(rest) )
 
 | Code | When |
 |---|---|
-| `name-clash` | A declaration to read has the same last name component as a trusted declaration of the same kind, a different hash, and plausibly the same concept: they share a namespace component (`Foo.Nat.Prime` vs `Nat.Prime`), or the trusted one lives in the namespace of a type the custom declaration's type mentions (`Foo.Prime : ℕ → Prop` vs `Nat.Prime`). Instances are never compared, because their names are generated. If several match, srs picks the one with the longest matching namespace suffix |
+| `name-clash` | A declaration to read has the same last name component as a trusted declaration of the same kind, a different hash, and plausibly the same concept: they share a namespace component (`Foo.Nat.Prime` vs `Nat.Prime`); or the trusted one lives in the namespace of a type the custom declaration's type mentions (`Foo.Prime : ℕ → Prop` vs `Nat.Prime`); or the trusted one is a predicate or type former at the root or in a single non-type namespace with the same shape, meaning the same explicit arity and result kind (`Foo.Injective` vs `Function.Injective`, `Foo.Monotone` vs `Monotone`). Instances, structure projections (`Neg.neg`) and metaprogramming namespaces (`Lean`, `Std`, `Aesop`, …) are never compared. If several match, srs picks the one with the longest matching namespace suffix |
 | `nonstandard-axiom` | An axiom in the closure other than `propext`, `Classical.choice`, `Quot.sound`. It is also added to the read list |
 | `opaque-unfoldable` | `opaque` or `@[implemented_by]`: the body cannot be read |
 | `notation-unresolved` | Custom notation could not be collected |
@@ -152,7 +152,7 @@ Because hashes are Merkle-style, changing a definition also marks every listed d
 
 ## Limitations
 
-- `name-clash` is a heuristic. It can still flag related but distinct definitions (for example `Set.neg` and `Neg.neg`) and miss clashes whose namespaces share nothing.
+- `name-clash` is a heuristic. A data-valued function (not a predicate or type) whose namespace shares nothing with the trusted one is not compared, so such a clash is missed; comparing them flagged unrelated short names (`map`, `neg`) on real projects.
 - The wrapper finds modules by searching source text for the declaration's last name component. Declarations created by macros (or named in an unusual way) are not found; srs then builds the whole target.
 
 - Notation is collected only from the root's signature, not from the bodies of custom definitions.

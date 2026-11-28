@@ -33,11 +33,45 @@ def Ctx.getClashIndex (ctx : Ctx) (env : Environment) : IO ClashIndex := do
   ctx.clashIndex.set (some ix)
   return ix
 
+/-- Number of explicit binders and whether the type ends in `Prop`/`Sort`. A cheap, name-free
+signature used to tell "the same concept redefined" from "an unrelated name collision". -/
+def typeShape (env : Environment) (n : Name) : Option (Nat × String) := do
+  let ci ← env.find? n
+  let rec go : Expr → Nat → Nat × String
+    | .forallE _ _ b bi, k => go b (if bi.isExplicit then k + 1 else k)
+    | .mdata _ e, k => go e k
+    | .sort .zero, k => (k, "Prop")
+    | .sort _, k => (k, "Sort")
+    | _, k => (k, "other")
+  return go ci.type 0
+
+/-- `ns` names a type (`List`, `Char`, `Real`), so declarations in it are about that type.
+A namespace such as `Function` is not a type. -/
+def isTypeNamespace (env : Environment) (ns : Name) : Bool :=
+  match env.find? ns with
+  | some (.inductInfo _) => true
+  | some ci => ci.type.getForallBody.isSort
+  | none => false
+
+/-- Namespaces of tactic/metaprogramming code. A statement's custom concept is never "the same"
+as `Lean.Level` or `Lean.Grind.Ring`, so these are not clash targets. -/
+def metaNamespaces : List Name :=
+  [`Lean, `Std, `Aesop, `Qq, `ImportGraph, `ProofWidgets, `Plausible, `LeanSearchClient, `Batteries.Tactic, `Mathlib.Tactic, `Mathlib.Meta]
+
 /-- A trusted declaration `d` with the same last name as custom `c` is a meaningful clash only when
-the two plausibly denote the same concept: they share a namespace component (`Foo.Nat.Prime` vs
-`Nat.Prime`), or `d` lives in the namespace of a type that `c`'s statement mentions
-(`Fixture.Prime : ℕ → Prop` vs `Nat.Prime`). Instances are never compared: their names are generated. -/
+the two plausibly denote the same concept:
+
+* they share a namespace component (`Foo.Nat.Prime` vs `Nat.Prime`), or
+* `d` lives in the namespace of a type that `c`'s type mentions (`Foo.Prime : ℕ → Prop` vs
+  `Nat.Prime`), or
+* `d` is a root-level, or in a single non-type namespace, *predicate or type former* (`Monotone`,
+  `Function.Injective`; but not `List.Nodup` or `Char.lt`, which are about their type) and both have the same shape (explicit arity, result `Prop`/`Sort`).
+  Data-valued functions are excluded here: short names like `map` or `neg` collide constantly.
+
+Structure projections (`Neg.neg`, `Add.add`) and metaprogramming namespaces are never a clash target: a custom definition with a
+field's name usually *implements* that field. Instances are never compared (generated names). -/
 def clashRelevant (env : Environment) (c d : Name) : Bool :=
+  if env.isProjectionFn d || metaNamespaces.contains d.getRoot then false else
   let cu := (privateToUserName? c).getD c
   let cNs := cu.getPrefix.components
   let dNs := d.getPrefix.components
@@ -45,7 +79,14 @@ def clashRelevant (env : Environment) (c d : Name) : Bool :=
   let typeConsts := match env.find? c with
     | some ci => ci.type.getUsedConstants
     | none => #[]
-  shared || (!d.getPrefix.isAnonymous && typeConsts.contains d.getPrefix)
+  let typeNs := !d.getPrefix.isAnonymous && typeConsts.contains d.getPrefix
+  let shallowSameShape := match typeShape env c with
+    | some sh@(arity, r) =>
+      r != "other" && some sh == typeShape env d &&
+      -- nullary types (`Level`, `Color`) only clash with root-level ones (`Real`)
+      (dNs.isEmpty || (dNs.length == 1 && arity ≥ 1 && !isTypeNamespace env d.getPrefix))
+    | none => false
+  shared || typeNs || shallowSameShape
 
 def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
