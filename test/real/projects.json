@@ -1,0 +1,21 @@
+[
+  {
+    "name": "physlib",
+    "url": "https://github.com/leanprover-community/physlib",
+    "rev": "31f35373ab937172abc689c128177c98405dc936",
+    "modules": [
+      "QuantumInfo.Entropy.SSA",
+      "QuantumInfo.Operators.Unitary",
+      "QuantumInfo.ClassicalInfo.Prob",
+      "Physlib.ClassicalMechanics.FreeParticle.Basic",
+      "Physlib.ClassicalMechanics.RigidBody.KineticEnergy"
+    ],
+    "theorems": [
+      "qMutualInfo_strong_subadditivity",
+      "MState.no_cloning",
+      "Mixable.mix_zero",
+      "ClassicalMechanics.FreeParticle.kineticEnergy_conserved",
+      "RigidBody.rotationalKineticEnergy_eq_integral"
+    ]
+  }
+]

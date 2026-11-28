@@ -18,8 +18,9 @@ The implementation and everything that verifies it live in one repository, so ev
 | `test/run.sh` | behavior: assertions on fixture output (`test/check.py`), determinism, `srs diff` |
 | `test/regress.sh` | regressions: every example's output must equal its `expected.json` |
 | `test/smoke.sh` | the user path: `bin/srs` on the examples workspace, as a user would run it |
+| `test/real-regress.sh` | real projects pinned to a fixed revision (`test/real/projects.json`) must give the output in `test/real/<name>.expected.json` |
 
-CI runs all four on every push and pull request.
+CI runs all of them on every push and pull request; the real-project check runs as a separate, parallel job because it builds part of each pinned project.
 
 ## Match the toolchain first
 
@@ -90,6 +91,16 @@ The structural hash decides what gets folded, so treat changes to it carefully:
 
 To track a new kind of project, add a directory under `examples/` with its sources, an `srs.toml` whose `[ci].theorems` lists the statements to follow, and a `[[lean_lib]]` entry (with `srcDir`) in `examples/lakefile.toml`. Then run `test/regress.sh --update` and review the new `expected.json` by hand: it becomes the reference.
 
+## Tracking real projects
+
+The examples are written for srs, so they only contain the cases we already thought of. `test/real-regress.sh` also follows a few theorems from real formalization projects, each pinned to one commit in `test/real/projects.json`:
+
+- Only the listed `modules` are built. The project's `.lake/packages` is linked to the one in `examples/`, so the pinned revision must use the same Mathlib commit as `examples/` (the script checks this).
+- The expected file is a digest made by `test/real/digest.py`: names, kinds, line counts, structural hashes, `used_by`, warnings and folded counts. Source text is not stored.
+- A difference is read the same way as for the examples: a regression to fix, or an intended change to accept with `--update` and explain.
+
+When you move to a new toolchain or Mathlib, re-pin each project to a revision that uses the new Mathlib, run `test/real-regress.sh --update`, and review the digest diff: differences then come from the projects and Mathlib, not only from srs. To add a project, append an entry (name, url, rev, modules, theorems) and run `--update`.
+
 ## Changing the output format
 
 The JSON format is meant for other tools, so they depend on its fields.
@@ -105,6 +116,7 @@ lake build && lake env lean test/Unit.lean
 test/run.sh        # ends with ALL TESTS PASSED
 test/regress.sh    # ends with ALL EXAMPLES MATCH
 test/smoke.sh      # ends with SMOKE PASSED
+test/real-regress.sh   # ends with ALL REAL PROJECTS MATCH
 ```
 
 `test/run.sh` restores the fixture sources even if it fails halfway, but check `git status` in `examples/fixture` anyway.
