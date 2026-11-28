@@ -24,10 +24,10 @@ esac
 
 [ -f "$TARGET/lean-toolchain" ] || die 2 "no lean-toolchain in $TARGET"
 TC="$(tr -d '[:space:]' < "$TARGET/lean-toolchain")"
-ok=0; for t in "${SUPPORTED_TOOLCHAINS[@]}"; do [ "$t" = "$TC" ] && ok=1; done
+ok=0; for t in ${SUPPORTED_TOOLCHAINS[@]+"${SUPPORTED_TOOLCHAINS[@]}"}; do [ "$t" = "$TC" ] && ok=1; done
 if [ $ok = 0 ]; then
   echo "srs: unsupported toolchain $TC. Supported:" >&2
-  printf '  %s\n' "${SUPPORTED_TOOLCHAINS[@]}" >&2
+  printf '  %s\n' ${SUPPORTED_TOOLCHAINS[@]+"${SUPPORTED_TOOLCHAINS[@]}"} >&2
   exit 3
 fi
 
@@ -72,7 +72,7 @@ find_modules() {
     esac
   done
   local n last
-  for n in "${names[@]}"; do
+  for n in ${names[@]+"${names[@]}"}; do
     last="${n##*.}"
     last="${last//\'/\\\'}"
     grep -rlE --include='*.lean' \
@@ -81,7 +81,7 @@ find_modules() {
   done | sort -u | while IFS= read -r f; do
     local rel="${f#"$TARGET"/}" best="" d
     # module names are relative to the library's srcDir
-    for d in "${SRC_DIRS[@]}"; do
+    for d in ${SRC_DIRS[@]+"${SRC_DIRS[@]}"}; do
       if [[ "$rel" == "$d/"* ]] && [ ${#d} -gt ${#best} ]; then best="$d"; fi
     done
     [ -n "$best" ] && rel="${rel#"$best"/}"
@@ -99,7 +99,7 @@ if [[ " $* " != *" --import "* ]]; then
   while IFS= read -r m; do [ -n "$m" ] && MODS+=("$m"); done < <(find_modules "$@")
 fi
 if [ ${#MODS[@]} -gt 0 ]; then
-  (cd "$TARGET" && lake build "${MODS[@]}" >"$WS/build.log" 2>&1) \
+  (cd "$TARGET" && lake build ${MODS[@]+"${MODS[@]}"} >"$WS/build.log" 2>&1) \
     || { tail -40 "$WS/build.log" >&2; die 4 "target build failed"; }
   IMPORT_ARGS=(--import "$(IFS=,; echo "${MODS[*]}")")
 else
