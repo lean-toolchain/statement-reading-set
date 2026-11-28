@@ -122,3 +122,19 @@ test/real-regress.sh   # ends with ALL REAL PROJECTS MATCH
 `test/run.sh` restores the fixture sources even if it fails halfway, but check `git status` in `examples/fixture` anyway.
 
 Then update the documentation that your change affects. User-visible behavior, options and exit codes go in the README. Rules and output fields go in `how-it-works.md`.
+
+## Releasing
+
+srs uses [semantic versioning](https://semver.org). While the major version is 0, a minor bump (`0.2.0`) may change behavior or the JSON format; a patch bump (`0.1.1`) only fixes bugs.
+
+1. Update the version in `lakefile.toml` and `toolVersion` in `StatementReadingSet/Types.lean`.
+2. Merge to `main` with all checks passing.
+3. Tag the release and move the major tag that users reference from their workflows (`uses: lean-toolchain/statement-reading-set@v0`):
+
+```sh
+git tag -a v0.1.1 -m "v0.1.1" && git push origin v0.1.1
+git tag -f v0 v0.1.1 && git push -f origin v0
+gh release create v0.1.1 --generate-notes
+```
+
+Moving `v0` is the one force-push in this workflow: it is a tag, not a branch, and moving it is how users of `@v0` receive fixes.

@@ -172,7 +172,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: lean-toolchain/statement-reading-set@main
+      - uses: lean-toolchain/statement-reading-set@v0
         with:
           config: srs.toml
 ```
@@ -193,3 +193,7 @@ If `fail_over_lines` is set, the job fails when a pull request grows a reading s
 
 - [docs/how-it-works.md](docs/how-it-works.md): how the closure, folding, structural identity and ordering are computed, the JSON output format, and known limitations
 - [docs/development.md](docs/development.md): how to work on srs itself
+
+## License
+
+[MIT](LICENSE)
