@@ -191,7 +191,7 @@ If `fail_over_lines` is set, the job fails when a pull request grows a reading s
 
 ## Benchmarks
 
-Theorems from [physlib](https://github.com/leanprover-community/physlib), a physics formalization on Mathlib, at a pinned commit (tracked in CI by `test/real-regress.sh`):
+Reading sets for theorems from [physlib](https://github.com/leanprover-community/physlib), a physics formalization on Mathlib, at a pinned commit (tracked in CI by `test/real-regress.sh`):
 
 | Theorem | To read | Dependencies | Share |
 |---|---|---|---|
@@ -201,14 +201,7 @@ Theorems from [physlib](https://github.com/leanprover-community/physlib), a phys
 | `FreeParticle.kineticEnergy_conserved` | 23 decls / 112 lines | 7,361 lines | 1.5% |
 | `RigidBody.rotationalKineticEnergy_eq_integral` | 20 decls / 122 lines | 8,644 lines | 1.4% |
 
-Run time and memory (macOS, 16 GB RAM):
-
-| Run | Time | Peak memory |
-|---|---|---|
-| 4 physlib theorems in one run, trusted index built from scratch | 79 s | 3.1 GB |
-| Strong subadditivity with Mathlib untrusted (1,320 decls to read) | 94 s | 2.1 GB |
-| Trusted index for all of Mathlib, first run only (then cached) | 5 min 13 s | — |
-| GitHub Action on a pull request (`ubuntu-latest`) | about 3.5 min | — |
+For each statement, a reviewer reads about 1–2% of the code it depends on; the rest comes unchanged from Lean core and Mathlib. Every listed item is a custom definition, instance or notation that the statement actually uses, and none of the five raises a false warning.
 
 ## Documentation
 
