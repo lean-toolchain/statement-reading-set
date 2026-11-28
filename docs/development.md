@@ -125,7 +125,7 @@ Then update the documentation that your change affects. User-visible behavior, o
 
 ## Releasing
 
-srs uses [semantic versioning](https://semver.org). While the major version is 0, a minor bump (`0.2.0`) may change behavior or the JSON format; a patch bump (`0.1.1`) only fixes bugs.
+srs uses [semantic versioning](https://semver.org).
 
 1. Update the version in `lakefile.toml` and `toolVersion` in `StatementReadingSet/Types.lean`.
 2. Merge to `main` with all checks passing.

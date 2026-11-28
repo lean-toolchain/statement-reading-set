@@ -189,6 +189,20 @@ If `fail_over_lines` is set, the job fails when a pull request grows a reading s
 | 3 | Unsupported toolchain |
 | 4 | The target or srs failed to build |
 
+## Benchmarks
+
+Reading sets for theorems from [physlib](https://github.com/leanprover-community/physlib), a physics formalization on Mathlib, at a pinned commit (tracked in CI by `test/real-regress.sh`):
+
+| Theorem | To read | Dependencies | Share |
+|---|---|---|---|
+| `qMutualInfo_strong_subadditivity` | 29 decls / 130 lines | 10,480 lines | 1.2% |
+| `MState.no_cloning` | 24 decls / 124 lines | 6,277 lines | 2.0% |
+| `Mixable.mix_zero` | 6 decls / 50 lines | 3,423 lines | 1.5% |
+| `FreeParticle.kineticEnergy_conserved` | 23 decls / 112 lines | 7,361 lines | 1.5% |
+| `RigidBody.rotationalKineticEnergy_eq_integral` | 20 decls / 122 lines | 8,644 lines | 1.4% |
+
+For each statement, a reviewer reads about 1–2% of the code it depends on; the rest comes unchanged from Lean core and Mathlib. Every listed item is a custom definition, instance or notation that the statement actually uses, and none of the five raises a false warning.
+
 ## Documentation
 
 - [docs/how-it-works.md](docs/how-it-works.md): how the closure, folding, structural identity and ordering are computed, the JSON output format, and known limitations
