@@ -1,0 +1,1596 @@
+{
+ "results": [
+  {
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "folded": {
+    "identical": 0,
+    "trusted:LeanSearchClient": 0,
+    "trusted:Qq": 0,
+    "trusted:aesop": 0,
+    "trusted:batteries": 5,
+    "trusted:core": 377,
+    "trusted:importGraph": 0,
+    "trusted:mathlib": 1291,
+    "trusted:plausible": 0,
+    "trusted:proofwidgets": 0
+   },
+   "read": [
+    {
+     "file": "QuantumInfo/ClassicalInfo/Prob.lean",
+     "kind": "abbrev",
+     "lines": 4,
+     "name": "Prob",
+     "private": false,
+     "struct_hash": "0a3a8dccc7e7a12ed01686a45be0c6b4173093b779469df1372a122d7dd68ecc",
+     "suggestions": [],
+     "used_by": [
+      "H₁",
+      "ProbDistribution",
+      "ProbDistribution.instFunLikeProb",
+      "ProbDistribution.mk'",
+      "ProbDistribution.prob"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Distribution.lean",
+     "kind": "def",
+     "lines": 12,
+     "name": "ProbDistribution",
+     "private": false,
+     "struct_hash": "8b4fbb18517addbb03799a4bc417604875b4740d3e51b987c9937929902846f1",
+     "suggestions": [],
+     "used_by": [
+      "Hₛ",
+      "MState.spectrum",
+      "ProbDistribution.instFunLikeProb",
+      "ProbDistribution.mk'",
+      "ProbDistribution.prob"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Distribution.lean",
+     "kind": "def",
+     "lines": 8,
+     "name": "ProbDistribution.mk'",
+     "private": false,
+     "struct_hash": "b104b542c60d0ad0860697d9e6307dea0ddacffb20c4464f524c0eb98c0c8f30",
+     "suggestions": [],
+     "used_by": [
+      "MState.spectrum"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Distribution.lean",
+     "kind": "instance",
+     "lines": 5,
+     "name": "ProbDistribution.instFunLikeProb",
+     "private": false,
+     "struct_hash": "047c49fc9d4998fa899d0675193e2fed2c4742fc670723a2410179cfc941c3d8",
+     "suggestions": [],
+     "used_by": [
+      "ProbDistribution.prob"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Distribution.lean",
+     "kind": "abbrev",
+     "lines": 1,
+     "name": "ProbDistribution.prob",
+     "private": false,
+     "struct_hash": "f0a931eb610ecb14f8644d357e46d37eaed929ef5eddfe51b2db0559194af956",
+     "suggestions": [],
+     "used_by": [
+      "Hₛ"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Entropy.lean",
+     "kind": "def",
+     "lines": 3,
+     "name": "H₁",
+     "private": false,
+     "struct_hash": "24cc563d9535bb1939e74d43a16553efaa2b9c6eadf0fd0291816697404c843a",
+     "suggestions": [],
+     "used_by": [
+      "Hₛ"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Entropy.lean",
+     "kind": "def",
+     "lines": 3,
+     "name": "Hₛ",
+     "private": false,
+     "struct_hash": "c7708ae2faf36d92fee22b699d267d042818ebe637b6b9d0dd4ad180a896d82f",
+     "suggestions": [],
+     "used_by": [
+      "Sᵥₙ"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+     "kind": "def",
+     "lines": 4,
+     "name": "HermitianMat",
+     "private": false,
+     "struct_hash": "07cad22174fc78c894f99f57c1f1befa09707970926a193dc5d4065ef8083880",
+     "suggestions": [],
+     "used_by": [
+      "HermitianMat.instAddCommGroup",
+      "HermitianMat.instPartialOrder",
+      "HermitianMat.mat",
+      "HermitianMat.reindex",
+      "HermitianMat.trace",
+      "HermitianMat.traceLeft",
+      "HermitianMat.traceRight",
+      "MState"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+     "kind": "def",
+     "lines": 2,
+     "name": "HermitianMat.mat",
+     "private": false,
+     "struct_hash": "3b15741ae40e5da155a8304e3b7acfec58f4c4b6d12ca61d0198939b48c0a6b0",
+     "suggestions": [],
+     "used_by": [
+      "HermitianMat.reindex",
+      "HermitianMat.trace",
+      "HermitianMat.traceLeft",
+      "HermitianMat.traceRight",
+      "MState.spectrum"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "HermitianMat.instAddCommGroup",
+     "private": false,
+     "struct_hash": "a33d34aafbd326899619de337321e65aeb2cc3afaf39682ba64272885356d1ec",
+     "suggestions": [],
+     "used_by": [
+      "MState"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Order.lean",
+     "kind": "instance",
+     "lines": 4,
+     "name": "HermitianMat.instPartialOrder",
+     "private": false,
+     "struct_hash": "70a96f7086297ee1430a9a98cf31ca36a5f086023d7fd7f53d6582414696fe4b",
+     "suggestions": [],
+     "used_by": [
+      "MState"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Reindex.lean",
+     "kind": "def",
+     "lines": 2,
+     "name": "HermitianMat.reindex",
+     "private": false,
+     "struct_hash": "26ea1e165a6f0670d8c578832fa1a3454112963b425b53eda991b5670842ff28",
+     "suggestions": [],
+     "used_by": [
+      "MState.relabel"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/IsMaximalSelfAdjoint.lean",
+     "kind": "class",
+     "lines": 12,
+     "name": "IsMaximalSelfAdjoint",
+     "private": false,
+     "struct_hash": "487db8678f1d09204531f47e3843869ed938cdd1457d5052cfffab8b3e8a74b4",
+     "suggestions": [],
+     "used_by": [
+      "HermitianMat.trace",
+      "instRCLikeIsMaximalSelfAdjoint"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Trace.lean",
+     "kind": "def",
+     "lines": 6,
+     "name": "HermitianMat.trace",
+     "private": false,
+     "struct_hash": "edec30d222f0edc6e893bd7b3fd529f1db9cbf2a2f85d378aad0762f8629707d",
+     "suggestions": [],
+     "used_by": [
+      "MState"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/IsMaximalSelfAdjoint.lean",
+     "kind": "instance",
+     "lines": 5,
+     "name": "instRCLikeIsMaximalSelfAdjoint",
+     "private": false,
+     "struct_hash": "9da0835b03ec665e2d187d5eea54b05ba47b67a89be6225e065b423ac5748631",
+     "suggestions": [],
+     "used_by": [
+      "MState"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/Matrix.lean",
+     "kind": "def",
+     "lines": 2,
+     "name": "Matrix.traceLeft",
+     "private": false,
+     "struct_hash": "1edd6149aa3cead3acbbe3485d7640ede8f1b7579ea2f907e5a58ed75fb0af45",
+     "suggestions": [],
+     "used_by": [
+      "HermitianMat.traceLeft"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Trace.lean",
+     "kind": "def",
+     "lines": 2,
+     "name": "HermitianMat.traceLeft",
+     "private": false,
+     "struct_hash": "d0fe670b475817a07a36b5901efaf4db78b09e7de8e7f9518ac51804dbd42f1f",
+     "suggestions": [],
+     "used_by": [
+      "MState.traceLeft"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/Matrix.lean",
+     "kind": "def",
+     "lines": 2,
+     "name": "Matrix.traceRight",
+     "private": false,
+     "struct_hash": "bd3163e2a29c9c43b1229515e93a1bb699222271b3b77d3100eadc72c7cebdcb",
+     "suggestions": [],
+     "used_by": [
+      "HermitianMat.traceRight"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Trace.lean",
+     "kind": "def",
+     "lines": 2,
+     "name": "HermitianMat.traceRight",
+     "private": false,
+     "struct_hash": "475985f530a4b3145e812fe7579edb5073efdb008c78266393642184846a7d45",
+     "suggestions": [],
+     "used_by": [
+      "MState.traceRight"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "structure",
+     "lines": 9,
+     "name": "MState",
+     "private": false,
+     "struct_hash": "04b84215b580ba7f162cd3390983206f8edee16b417a19709b465b9f868e5b7f",
+     "suggestions": [],
+     "used_by": [
+      "MState.SWAP",
+      "MState.assoc",
+      "MState.assoc'",
+      "MState.relabel",
+      "MState.spectrum",
+      "MState.traceLeft",
+      "MState.traceRight",
+      "Sᵥₙ",
+      "qMutualInfo",
+      "qMutualInfo_strong_subadditivity"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "def",
+     "lines": 6,
+     "name": "MState.spectrum",
+     "private": false,
+     "struct_hash": "fff102029b782fbce51a5e509970d17fac0b5335d5092139d4cf17646e9b3c8c",
+     "suggestions": [],
+     "used_by": [
+      "Sᵥₙ"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/Entropy/VonNeumann.lean",
+     "kind": "def",
+     "lines": 3,
+     "name": "Sᵥₙ",
+     "private": false,
+     "struct_hash": "62c30b50a01e4e9772978747ac1324e023e076643711c9eab905d3409466fbb6",
+     "suggestions": [],
+     "used_by": [
+      "qMutualInfo"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "def",
+     "lines": 6,
+     "name": "MState.traceLeft",
+     "private": false,
+     "struct_hash": "ab2b1ce2f09ccb2039d3d7872c9374f394d5d8b1c3747f756ac320b65b55718c",
+     "suggestions": [],
+     "used_by": [
+      "qMutualInfo"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "def",
+     "lines": 6,
+     "name": "MState.traceRight",
+     "private": false,
+     "struct_hash": "55fa4fa6e630f8eb7fd16685baafc408dea8f2500ba3f91bfa4f1d7489b4a74b",
+     "suggestions": [],
+     "used_by": [
+      "qMutualInfo",
+      "qMutualInfo_strong_subadditivity"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/Entropy/VonNeumann.lean",
+     "kind": "def",
+     "lines": 3,
+     "name": "qMutualInfo",
+     "private": false,
+     "struct_hash": "59963ea958379a3098102f1f4304d01d4f3580186f8bc2f746966c00eafb919d",
+     "suggestions": [],
+     "used_by": [
+      "qMutualInfo_strong_subadditivity"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "def",
+     "lines": 5,
+     "name": "MState.relabel",
+     "private": false,
+     "struct_hash": "a51125b62a6dca15c2460cbd0b2e41eb3aa9cd76a5af5dd164280221432cada0",
+     "suggestions": [],
+     "used_by": [
+      "MState.SWAP",
+      "MState.assoc"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "def",
+     "lines": 5,
+     "name": "MState.SWAP",
+     "private": false,
+     "struct_hash": "12ea1faa4aa55f3823cd13963c4d10efde0b852aaa8ef787a8a16f10f466ff51",
+     "suggestions": [],
+     "used_by": [
+      "MState.assoc'"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "def",
+     "lines": 3,
+     "name": "MState.assoc",
+     "private": false,
+     "struct_hash": "35a9bc20818c791c0e0607af5069a992b6d5a1d43c1d9a63895cfece17f22718",
+     "suggestions": [],
+     "used_by": [
+      "MState.assoc'"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "def",
+     "lines": 3,
+     "name": "MState.assoc'",
+     "private": false,
+     "struct_hash": "e4f4469749cbc362bee92291b03cb03fe425bfa6eb7c5db53abd4cbbfc761747",
+     "suggestions": [],
+     "used_by": [
+      "qMutualInfo_strong_subadditivity"
+     ],
+     "warnings": []
+    }
+   ],
+   "root": "qMutualInfo_strong_subadditivity",
+   "summary": {
+    "closure_decls": 1702,
+    "closure_lines": 10480,
+    "read_decls": 29,
+    "read_lines": 130
+   },
+   "warnings": []
+  },
+  {
+   "axioms": [
+    "Classical.choice"
+   ],
+   "folded": {
+    "identical": 0,
+    "trusted:LeanSearchClient": 0,
+    "trusted:Qq": 0,
+    "trusted:aesop": 0,
+    "trusted:batteries": 3,
+    "trusted:core": 289,
+    "trusted:importGraph": 0,
+    "trusted:mathlib": 674,
+    "trusted:plausible": 0,
+    "trusted:proofwidgets": 0
+   },
+   "read": [
+    {
+     "file": "QuantumInfo/ClassicalInfo/Prob.lean",
+     "kind": "abbrev",
+     "lines": 4,
+     "name": "Prob",
+     "private": false,
+     "struct_hash": "0a3a8dccc7e7a12ed01686a45be0c6b4173093b779469df1372a122d7dd68ecc",
+     "suggestions": [],
+     "used_by": [
+      "MState.instInnerProb",
+      "MState.no_cloning"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+     "kind": "def",
+     "lines": 4,
+     "name": "HermitianMat",
+     "private": false,
+     "struct_hash": "07cad22174fc78c894f99f57c1f1befa09707970926a193dc5d4065ef8083880",
+     "suggestions": [],
+     "used_by": [
+      "HermitianMat.conj",
+      "HermitianMat.instAddCommGroup",
+      "HermitianMat.instAddGroup",
+      "HermitianMat.instInner",
+      "HermitianMat.instPartialOrder",
+      "HermitianMat.mat",
+      "HermitianMat.trace",
+      "MState",
+      "MState.instInnerProb",
+      "MState.uConj"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+     "kind": "def",
+     "lines": 2,
+     "name": "HermitianMat.mat",
+     "private": false,
+     "struct_hash": "3b15741ae40e5da155a8304e3b7acfec58f4c4b6d12ca61d0198939b48c0a6b0",
+     "suggestions": [],
+     "used_by": [
+      "HermitianMat.conj",
+      "HermitianMat.instInner",
+      "HermitianMat.trace"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "HermitianMat.instAddGroup",
+     "private": false,
+     "struct_hash": "4a9db7aa4e6e1058991fb4d56980b02b842d6ee074b3764e29f9b06bacb46b93",
+     "suggestions": [],
+     "used_by": [
+      "HermitianMat.conj",
+      "MState.uConj"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "HermitianMat.instAddCommGroup",
+     "private": false,
+     "struct_hash": "a33d34aafbd326899619de337321e65aeb2cc3afaf39682ba64272885356d1ec",
+     "suggestions": [],
+     "used_by": [
+      "MState"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Basic.lean",
+     "kind": "def",
+     "lines": 15,
+     "name": "HermitianMat.conj",
+     "private": false,
+     "struct_hash": "408eede1a697e0ff86c3316d4f3e54822f0296d26da77bc5fc33d77af4121ee1",
+     "suggestions": [],
+     "used_by": [
+      "MState.uConj"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Order.lean",
+     "kind": "instance",
+     "lines": 4,
+     "name": "HermitianMat.instPartialOrder",
+     "private": false,
+     "struct_hash": "70a96f7086297ee1430a9a98cf31ca36a5f086023d7fd7f53d6582414696fe4b",
+     "suggestions": [],
+     "used_by": [
+      "MState"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/IsMaximalSelfAdjoint.lean",
+     "kind": "class",
+     "lines": 12,
+     "name": "IsMaximalSelfAdjoint",
+     "private": false,
+     "struct_hash": "487db8678f1d09204531f47e3843869ed938cdd1457d5052cfffab8b3e8a74b4",
+     "suggestions": [],
+     "used_by": [
+      "HermitianMat.instInner",
+      "HermitianMat.trace",
+      "instRCLikeIsMaximalSelfAdjoint"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Inner.lean",
+     "kind": "instance",
+     "lines": 4,
+     "name": "HermitianMat.instInner",
+     "private": false,
+     "struct_hash": "f632a3492d9c2c697eda7f4411c3a8df87bff09381f150bc490eabda6fc5d36a",
+     "suggestions": [],
+     "used_by": [
+      "MState.instInnerProb"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Trace.lean",
+     "kind": "def",
+     "lines": 6,
+     "name": "HermitianMat.trace",
+     "private": false,
+     "struct_hash": "edec30d222f0edc6e893bd7b3fd529f1db9cbf2a2f85d378aad0762f8629707d",
+     "suggestions": [],
+     "used_by": [
+      "MState"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/IsMaximalSelfAdjoint.lean",
+     "kind": "instance",
+     "lines": 5,
+     "name": "instRCLikeIsMaximalSelfAdjoint",
+     "private": false,
+     "struct_hash": "9da0835b03ec665e2d187d5eea54b05ba47b67a89be6225e065b423ac5748631",
+     "suggestions": [],
+     "used_by": [
+      "MState",
+      "MState.instInnerProb"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "structure",
+     "lines": 9,
+     "name": "MState",
+     "private": false,
+     "struct_hash": "04b84215b580ba7f162cd3390983206f8edee16b417a19709b465b9f868e5b7f",
+     "suggestions": [],
+     "used_by": [
+      "MState.instInnerProb",
+      "MState.no_cloning",
+      "MState.pure",
+      "MState.uConj"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/Operators/Unitary.lean",
+     "kind": "def",
+     "lines": 5,
+     "name": "MState.uConj",
+     "private": false,
+     "struct_hash": "33e0aca2a8b2ade4f56d1ca787057e3c2f5f44b4e790a699b27e23c1644c0130",
+     "suggestions": [],
+     "used_by": [
+      "MState.no_cloning"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "def",
+     "lines": 5,
+     "name": "MState.instInnerProb",
+     "private": false,
+     "struct_hash": "48e2f0326cd39d9901068ddfb1bdbcc8dd9caf5249bcd0395ee32bbcc7a47472",
+     "suggestions": [],
+     "used_by": [
+      "MState.no_cloning"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Pure/Braket.lean",
+     "kind": "structure",
+     "lines": 6,
+     "name": "Ket",
+     "private": false,
+     "struct_hash": "90c03a86af30f3c33164edb5aecc03488b0c823f055d861809e117852d92d330",
+     "suggestions": [],
+     "used_by": [
+      "Braket.instFunLikeKet",
+      "Ket.prod",
+      "Ket.to_bra",
+      "MState.no_cloning",
+      "MState.pure"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Pure/Braket.lean",
+     "kind": "structure",
+     "lines": 5,
+     "name": "Bra",
+     "private": false,
+     "struct_hash": "90c03a86af30f3c33164edb5aecc03488b0c823f055d861809e117852d92d330",
+     "suggestions": [],
+     "used_by": [
+      "Braket.instFunLikeBra",
+      "Ket.to_bra",
+      "MState.pure"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Pure/Braket.lean",
+     "kind": "instance",
+     "lines": 3,
+     "name": "Braket.instFunLikeKet",
+     "private": false,
+     "struct_hash": "fca88269cfde6b68a43401b23758203db2d1ecc578fd9b1bf06331f93e67f167",
+     "suggestions": [],
+     "used_by": [
+      "Ket.prod",
+      "Ket.to_bra",
+      "MState.pure"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Pure/Braket.lean",
+     "kind": "instance",
+     "lines": 3,
+     "name": "Braket.instFunLikeBra",
+     "private": false,
+     "struct_hash": "fca88269cfde6b68a43401b23758203db2d1ecc578fd9b1bf06331f93e67f167",
+     "suggestions": [],
+     "used_by": [
+      "MState.pure"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Pure/Braket.lean",
+     "kind": "def",
+     "lines": 4,
+     "name": "Ket.to_bra",
+     "private": false,
+     "struct_hash": "4d6d969929551bceaac29ba425d3966578f71b859f2500a467d7d1cb9d948d41",
+     "suggestions": [],
+     "used_by": [
+      "MState.pure"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Mixed/MState.lean",
+     "kind": "def",
+     "lines": 12,
+     "name": "MState.pure",
+     "private": false,
+     "struct_hash": "e54b3d8e86bd67a12c644f3555dc74d5520c6f97eb332b52b741d731ba536c31",
+     "suggestions": [],
+     "used_by": [
+      "MState.no_cloning"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Pure/Braket.lean",
+     "kind": "def",
+     "lines": 6,
+     "name": "Ket.prod",
+     "private": false,
+     "struct_hash": "60b9b08871cd0ecfcf4f63a41c1242da536d1ebd3065f11f2aec533f3a79fe2e",
+     "suggestions": [],
+     "used_by": [
+      "MState.no_cloning"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/Operators/Unitary.lean",
+     "kind": "notation",
+     "lines": 4,
+     "name": "MState.«term_◃_»",
+     "private": false,
+     "struct_hash": "",
+     "suggestions": [],
+     "used_by": [
+      "MState.no_cloning"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/States/Pure/Braket.lean",
+     "kind": "notation",
+     "lines": 1,
+     "name": "«term_⊗ᵠ_»",
+     "private": false,
+     "struct_hash": "",
+     "suggestions": [],
+     "used_by": [
+      "MState.no_cloning"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ForMathlib/HermitianMat/Unitary.lean",
+     "kind": "notation",
+     "lines": 1,
+     "name": "«term𝐔[_]»",
+     "private": false,
+     "struct_hash": "",
+     "suggestions": [],
+     "used_by": [
+      "MState.no_cloning"
+     ],
+     "warnings": []
+    }
+   ],
+   "root": "MState.no_cloning",
+   "summary": {
+    "closure_decls": 990,
+    "closure_lines": 6277,
+    "read_decls": 24,
+    "read_lines": 124
+   },
+   "warnings": []
+  },
+  {
+   "axioms": [],
+   "folded": {
+    "identical": 0,
+    "trusted:LeanSearchClient": 0,
+    "trusted:Qq": 0,
+    "trusted:aesop": 0,
+    "trusted:batteries": 3,
+    "trusted:core": 247,
+    "trusted:importGraph": 0,
+    "trusted:mathlib": 184,
+    "trusted:plausible": 0,
+    "trusted:proofwidgets": 0
+   },
+   "read": [
+    {
+     "file": "QuantumInfo/ClassicalInfo/Prob.lean",
+     "kind": "abbrev",
+     "lines": 4,
+     "name": "Prob",
+     "private": false,
+     "struct_hash": "0a3a8dccc7e7a12ed01686a45be0c6b4173093b779469df1372a122d7dd68ecc",
+     "suggestions": [],
+     "used_by": [
+      "Mixable.mix",
+      "Mixable.mix_zero",
+      "Prob.instSub"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Prob.lean",
+     "kind": "instance",
+     "lines": 7,
+     "name": "Prob.instSub",
+     "private": false,
+     "struct_hash": "31375340a4fb6afeaf061a3f1edf96d3500d6168a5e992d83a3dbfeb7a179c0a",
+     "suggestions": [],
+     "used_by": [
+      "Mixable.mix"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Prob.lean",
+     "kind": "class",
+     "lines": 27,
+     "name": "Mixable",
+     "private": false,
+     "struct_hash": "4690518954d1385f394d57fbabeaf810a1aa3cf54c14e65c40a7e1bfe36efe0d",
+     "suggestions": [],
+     "used_by": [
+      "Mixable.mix",
+      "Mixable.mix_ab",
+      "Mixable.mix_zero"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Prob.lean",
+     "kind": "abbrev",
+     "lines": 6,
+     "name": "Mixable.mix_ab",
+     "private": false,
+     "struct_hash": "19d2575278999a1409b6c14ccf022e067224150bb00c6e147bafddc494cf8c80",
+     "suggestions": [],
+     "used_by": [
+      "Mixable.mix"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Prob.lean",
+     "kind": "def",
+     "lines": 5,
+     "name": "Mixable.mix",
+     "private": false,
+     "struct_hash": "5b1a6f2a41b74b93daaa3133d088af2f02af4f2a1152c5adfaa2378e682ad3bb",
+     "suggestions": [],
+     "used_by": [
+      "Mixable.mix_zero"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "QuantumInfo/ClassicalInfo/Prob.lean",
+     "kind": "notation",
+     "lines": 1,
+     "name": "Mixable.«term_[_↔_:_]»",
+     "private": false,
+     "struct_hash": "",
+     "suggestions": [],
+     "used_by": [
+      "Mixable.mix_zero"
+     ],
+     "warnings": []
+    }
+   ],
+   "root": "Mixable.mix_zero",
+   "summary": {
+    "closure_decls": 440,
+    "closure_lines": 3423,
+    "read_decls": 6,
+    "read_lines": 50
+   },
+   "warnings": []
+  },
+  {
+   "axioms": [
+    "Classical.choice"
+   ],
+   "folded": {
+    "identical": 0,
+    "trusted:LeanSearchClient": 0,
+    "trusted:Qq": 0,
+    "trusted:aesop": 0,
+    "trusted:batteries": 3,
+    "trusted:core": 314,
+    "trusted:importGraph": 0,
+    "trusted:mathlib": 801,
+    "trusted:plausible": 0,
+    "trusted:proofwidgets": 0
+   },
+   "read": [
+    {
+     "file": "Physlib/ClassicalMechanics/FreeParticle/Basic.lean",
+     "kind": "structure",
+     "lines": 20,
+     "name": "ClassicalMechanics.FreeParticle",
+     "private": false,
+     "struct_hash": "b5b265f9e85165076228e829b139e73746b831cf3dd14f9d3b501a909ab47231",
+     "suggestions": [],
+     "used_by": [
+      "ClassicalMechanics.FreeParticle.NewtonsSecondLaw",
+      "ClassicalMechanics.FreeParticle.kineticEnergy",
+      "ClassicalMechanics.FreeParticle.kineticEnergy_conserved",
+      "ClassicalMechanics.FreeParticle.velocity"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/Basic.lean",
+     "kind": "structure",
+     "lines": 5,
+     "name": "Time",
+     "private": false,
+     "struct_hash": "9b69747245efb1392fb50cda6ddc3a65f554ed7194535062225a7b0d09453acf",
+     "suggestions": [],
+     "used_by": [
+      "ClassicalMechanics.FreeParticle.NewtonsSecondLaw",
+      "ClassicalMechanics.FreeParticle.Trajectory",
+      "ClassicalMechanics.FreeParticle.kineticEnergy",
+      "ClassicalMechanics.FreeParticle.kineticEnergy_conserved",
+      "ClassicalMechanics.FreeParticle.velocity",
+      "Time.deriv",
+      "Time.instAdd",
+      "Time.instAddCommGroup",
+      "Time.instAddGroup",
+      "Time.instAddTorsorReal",
+      "Time.instMetricSpace",
+      "Time.instModuleReal",
+      "Time.instNeg",
+      "Time.instNorm",
+      "Time.instNormedAddCommGroup",
+      "Time.instNormedSpaceReal",
+      "Time.instOfNat",
+      "Time.instSMulReal",
+      "Time.instSeminormedAddCommGroup",
+      "Time.instSub",
+      "Time.instVAddReal",
+      "Time.instVSubReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/ClassicalMechanics/FreeParticle/Basic.lean",
+     "kind": "abbrev",
+     "lines": 5,
+     "name": "ClassicalMechanics.FreeParticle.Trajectory",
+     "private": false,
+     "struct_hash": "b52824fa4ff2776df287924589e5dd84bbdf184257c3bbdb4dacb5b833a41809",
+     "suggestions": [],
+     "used_by": [
+      "ClassicalMechanics.FreeParticle.NewtonsSecondLaw",
+      "ClassicalMechanics.FreeParticle.kineticEnergy",
+      "ClassicalMechanics.FreeParticle.kineticEnergy_conserved",
+      "ClassicalMechanics.FreeParticle.velocity"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/Basic.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Time.instVAddReal",
+     "private": false,
+     "struct_hash": "7c00bb51d2fe17ac4a1103b8efa7be235c031eb4c26f4e6493eb196dc0aa3de6",
+     "suggestions": [],
+     "used_by": [
+      "Time.instAddTorsorReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/Basic.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Time.instVSubReal",
+     "private": false,
+     "struct_hash": "a5c89cb7007c019b56b0ace91ae2f760c2ecfd3ea709f77ba7726d29ff8c8e44",
+     "suggestions": [],
+     "used_by": [
+      "Time.instAddTorsorReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/Basic.lean",
+     "kind": "instance",
+     "lines": 5,
+     "name": "Time.instAddTorsorReal",
+     "private": false,
+     "struct_hash": "4ffe376c0a2078b6b917432f671ef48363870865f8d2f6e401d5d58347847862",
+     "suggestions": [],
+     "used_by": [
+      "Time.instMetricSpace"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/Basic.lean",
+     "kind": "instance",
+     "lines": 1,
+     "name": "Time.instMetricSpace",
+     "private": false,
+     "struct_hash": "af3b09d1efbd7ad0f70f83a30b96c1a832f20602ce5f830700fa588fbbb8c0f9",
+     "suggestions": [],
+     "used_by": [
+      "Time.instNormedAddCommGroup",
+      "Time.instSeminormedAddCommGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 4,
+     "name": "Time.instOfNat",
+     "private": false,
+     "struct_hash": "9acc3114a6eeeef43105b3662d86496225d010c849cd24a547b14f00811d607f",
+     "suggestions": [],
+     "used_by": [
+      "Time.deriv",
+      "Time.instAddGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Time.instAdd",
+     "private": false,
+     "struct_hash": "880d3236cb04cccd2a6816595c76a113997f01b7e1095029815087c25cfda434",
+     "suggestions": [],
+     "used_by": [
+      "Time.instAddGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Time.instNeg",
+     "private": false,
+     "struct_hash": "190236f9995f405702abbd0826df67a43c8a29a3c51e4a36d2789a0256b89495",
+     "suggestions": [],
+     "used_by": [
+      "Time.instAddGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Time.instSub",
+     "private": false,
+     "struct_hash": "e8fdd5fd632a862c126e928cbe62ee6e6c276021ecef1b87703e3cc81657af38",
+     "suggestions": [],
+     "used_by": [
+      "Time.instAddGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Time.instSMulReal",
+     "private": false,
+     "struct_hash": "8b8e75fd1296f5c9c1a9852e8b0793e35b4350ced831ba09ad95bb812e2aae13",
+     "suggestions": [],
+     "used_by": [
+      "Time.instModuleReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 7,
+     "name": "Time.instAddGroup",
+     "private": false,
+     "struct_hash": "67d09702e4b02da6af720a641fb3fd19e12153eaea859a98cb041e52b98e5be7",
+     "suggestions": [],
+     "used_by": [
+      "Time.instAddCommGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Time.instAddCommGroup",
+     "private": false,
+     "struct_hash": "c3eb2b3c6339d049f485ca3dd1af185c6acae7ddb8a89e93ca739f412978af0c",
+     "suggestions": [],
+     "used_by": [
+      "Time.deriv",
+      "Time.instModuleReal",
+      "Time.instNormedAddCommGroup",
+      "Time.instSeminormedAddCommGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 7,
+     "name": "Time.instModuleReal",
+     "private": false,
+     "struct_hash": "0701d2be3f32fecb78cc3603465e069da7e90b3250e3f90993a5362588c344bf",
+     "suggestions": [],
+     "used_by": [
+      "Time.deriv",
+      "Time.instNormedSpaceReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Time.instNorm",
+     "private": false,
+     "struct_hash": "6ffa58954d5ab4ca023a4fb3e4f13e45bdc2fddac9da64650c60a90f15235404",
+     "suggestions": [],
+     "used_by": [
+      "Time.instNormedAddCommGroup",
+      "Time.instSeminormedAddCommGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 5,
+     "name": "Time.instSeminormedAddCommGroup",
+     "private": false,
+     "struct_hash": "29f2946fb7903edc07ccaf46ec8a38844e382e9ae1571a646f1778405f7d6ed5",
+     "suggestions": [],
+     "used_by": [
+      "Time.deriv",
+      "Time.instNormedSpaceReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/Derivatives.lean",
+     "kind": "def",
+     "lines": 4,
+     "name": "Time.deriv",
+     "private": false,
+     "struct_hash": "eddf57d7c5469cd164a5ac7f20a930a90ef4b6f1af1dcb084d2f031fbb4128ae",
+     "suggestions": [],
+     "used_by": [
+      "ClassicalMechanics.FreeParticle.NewtonsSecondLaw",
+      "ClassicalMechanics.FreeParticle.velocity"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/ClassicalMechanics/FreeParticle/Basic.lean",
+     "kind": "def",
+     "lines": 8,
+     "name": "ClassicalMechanics.FreeParticle.velocity",
+     "private": false,
+     "struct_hash": "dfa4d1f32ec0311b28927e9981a328e8501270b1116adcb27798fcc814610e46",
+     "suggestions": [],
+     "used_by": [
+      "ClassicalMechanics.FreeParticle.NewtonsSecondLaw",
+      "ClassicalMechanics.FreeParticle.kineticEnergy"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/ClassicalMechanics/FreeParticle/Basic.lean",
+     "kind": "def",
+     "lines": 9,
+     "name": "ClassicalMechanics.FreeParticle.kineticEnergy",
+     "private": false,
+     "struct_hash": "b3874df66ad09954ad85789c61738674fb31a888d1c068ee7bdcc9cfa117cfc7",
+     "suggestions": [],
+     "used_by": [
+      "ClassicalMechanics.FreeParticle.kineticEnergy_conserved"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/ClassicalMechanics/FreeParticle/Basic.lean",
+     "kind": "def",
+     "lines": 9,
+     "name": "ClassicalMechanics.FreeParticle.NewtonsSecondLaw",
+     "private": false,
+     "struct_hash": "181967c68b2b0d8826cfc79ab503d34d6eee55cb7efaa573ae1352989a406e49",
+     "suggestions": [],
+     "used_by": [
+      "ClassicalMechanics.FreeParticle.kineticEnergy_conserved"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 5,
+     "name": "Time.instNormedAddCommGroup",
+     "private": false,
+     "struct_hash": "7c15baa0f8c4864c7e078758508cfd80077bb98833a2aa8cf2c02d5fab9da9db",
+     "suggestions": [],
+     "used_by": [
+      "ClassicalMechanics.FreeParticle.kineticEnergy_conserved"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Time/InnerProductSpace.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Time.instNormedSpaceReal",
+     "private": false,
+     "struct_hash": "c043cef122bfae5b5ae57e552c5c9043ce0223ef5c29f722d0bcdc650991b4f3",
+     "suggestions": [],
+     "used_by": [
+      "ClassicalMechanics.FreeParticle.kineticEnergy_conserved"
+     ],
+     "warnings": []
+    }
+   ],
+   "root": "ClassicalMechanics.FreeParticle.kineticEnergy_conserved",
+   "summary": {
+    "closure_decls": 1141,
+    "closure_lines": 7361,
+    "read_decls": 23,
+    "read_lines": 112
+   },
+   "warnings": []
+  },
+  {
+   "axioms": [
+    "Classical.choice"
+   ],
+   "folded": {
+    "identical": 0,
+    "trusted:LeanSearchClient": 0,
+    "trusted:Qq": 0,
+    "trusted:aesop": 0,
+    "trusted:batteries": 3,
+    "trusted:core": 318,
+    "trusted:importGraph": 0,
+    "trusted:mathlib": 999,
+    "trusted:plausible": 0,
+    "trusted:proofwidgets": 0
+   },
+   "read": [
+    {
+     "file": "Physlib/SpaceAndTime/Space/Basic.lean",
+     "kind": "structure",
+     "lines": 8,
+     "name": "Space",
+     "private": false,
+     "struct_hash": "45d9b16eb7053a4505e1fbd4a3759fc752997d2ddf8fd633d9ce4e930704c21f",
+     "suggestions": [],
+     "used_by": [
+      "RigidBody",
+      "RigidBody.inertiaTensor",
+      "RigidBody.rotationalKineticEnergy_eq_integral",
+      "Space.instAdd",
+      "Space.instAddCommGroup",
+      "Space.instAddCommMonoid",
+      "Space.instDist",
+      "Space.instInnerProductSpaceReal",
+      "Space.instInnerReal",
+      "Space.instMetricSpace",
+      "Space.instModuleReal",
+      "Space.instNeg",
+      "Space.instNorm",
+      "Space.instNormedAddCommGroup",
+      "Space.instNormedSpaceReal",
+      "Space.instPseudoMetricSpace",
+      "Space.instSMulReal",
+      "Space.instSeminormedAddCommGroup",
+      "Space.instZero"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Basic.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Space.instDist",
+     "private": false,
+     "struct_hash": "e5417190f2a97075464f3509d37434468d38de3e5265b184fa3076cdc6422099",
+     "suggestions": [],
+     "used_by": [
+      "Space.instPseudoMetricSpace"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Basic.lean",
+     "kind": "instance",
+     "lines": 9,
+     "name": "Space.instPseudoMetricSpace",
+     "private": false,
+     "struct_hash": "7af3eece54362347e9b97a71dd9f72c87505ec551d2185bd1e31b62ffa318011",
+     "suggestions": [],
+     "used_by": [
+      "RigidBody",
+      "RigidBody.inertiaTensor",
+      "RigidBody.rotationalKineticEnergy_eq_integral",
+      "Space.instMetricSpace",
+      "Space.instSeminormedAddCommGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Basic.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Space.instMetricSpace",
+     "private": false,
+     "struct_hash": "fa69ae8b3e7e88c694ebf8672fa8e59ea89d2714d1a23667217f5d4525ac5af8",
+     "suggestions": [],
+     "used_by": [
+      "Space.instNormedAddCommGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Space.instAdd",
+     "private": false,
+     "struct_hash": "8d0ee426bd9dd23ba232b7107c0b7e4df0673af9960d6a63511bd7540e82f504",
+     "suggestions": [],
+     "used_by": [
+      "Space.instAddCommMonoid"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Space.instSMulReal",
+     "private": false,
+     "struct_hash": "0d0f0d7f2129337b406fab54230f3dc373f5d67c58f330b1c02fbfdcde6c1869",
+     "suggestions": [],
+     "used_by": [
+      "Space.instModuleReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Space.instNorm",
+     "private": false,
+     "struct_hash": "3efb5b815a87639344a68f4716a7e2fb3ae468c13567598b3ecd1600320a28ce",
+     "suggestions": [],
+     "used_by": [
+      "Space.instNormedAddCommGroup",
+      "Space.instSeminormedAddCommGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Space.instNeg",
+     "private": false,
+     "struct_hash": "04bf81631b9d0d07429d1dfc3399eceed3506d6f0eeace255ee78fa82465d0ce",
+     "suggestions": [],
+     "used_by": [
+      "Space.instAddCommGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Space.instInnerReal",
+     "private": false,
+     "struct_hash": "4f8dce84364e3ce225a045b5eca451cbb030ef8d0225eccfe42d84b699eeb0c3",
+     "suggestions": [],
+     "used_by": [
+      "Space.instInnerProductSpaceReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Origin.lean",
+     "kind": "instance",
+     "lines": 2,
+     "name": "Space.instZero",
+     "private": false,
+     "struct_hash": "15ed1f3a62ddd8b65494e67978f650e41073261cac4e80e375d7a1bc7c96985c",
+     "suggestions": [],
+     "used_by": [
+      "Space.instAddCommMonoid"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 18,
+     "name": "Space.instAddCommMonoid",
+     "private": false,
+     "struct_hash": "9f5dcf84d1c9209bec4dd2cfff242c8285ebd05eca042608d79ba4b78a849182",
+     "suggestions": [],
+     "used_by": [
+      "Space.instAddCommGroup",
+      "Space.instModuleReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 19,
+     "name": "Space.instModuleReal",
+     "private": false,
+     "struct_hash": "a41956015845a79e5be40a9c1add42c8a74b31c72fa75da73f1a4a9403f96f17",
+     "suggestions": [],
+     "used_by": [
+      "Space.instInnerProductSpaceReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 5,
+     "name": "Space.instAddCommGroup",
+     "private": false,
+     "struct_hash": "6e35a377a29cb87a1f6d9348a398cd0e0b5c06b753deb5b995c9aee0d22b394d",
+     "suggestions": [],
+     "used_by": [
+      "Space.instNormedAddCommGroup",
+      "Space.instSeminormedAddCommGroup"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 4,
+     "name": "Space.instSeminormedAddCommGroup",
+     "private": false,
+     "struct_hash": "4e6b53c52706ce378f7bb36c223cadc052b95b3654cb7c69824f0cd79575d659",
+     "suggestions": [],
+     "used_by": [
+      "Space.instInnerProductSpaceReal",
+      "Space.instNormedSpaceReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 4,
+     "name": "Space.instNormedAddCommGroup",
+     "private": false,
+     "struct_hash": "18f77db0737e565421cbab210281acf4b5ea029f14d2c9dc4006271279ba59e2",
+     "suggestions": [],
+     "used_by": [
+      "RigidBody",
+      "RigidBody.inertiaTensor",
+      "RigidBody.rotationalKineticEnergy_eq_integral"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 19,
+     "name": "Space.instInnerProductSpaceReal",
+     "private": false,
+     "struct_hash": "81d828a9200f65b789c739d6f5e4bfcb19d8c278ccc8778db96ba6562b4af188",
+     "suggestions": [],
+     "used_by": [
+      "Space.instNormedSpaceReal"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/SpaceAndTime/Space/Module.lean",
+     "kind": "instance",
+     "lines": 7,
+     "name": "Space.instNormedSpaceReal",
+     "private": false,
+     "struct_hash": "de0fdac950cdb790c75aad7a3cb2033eedfc6ff20227913bf24350b3725a5e17",
+     "suggestions": [],
+     "used_by": [
+      "RigidBody",
+      "RigidBody.inertiaTensor",
+      "RigidBody.rotationalKineticEnergy_eq_integral"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/ClassicalMechanics/RigidBody/Basic.lean",
+     "kind": "structure",
+     "lines": 4,
+     "name": "RigidBody",
+     "private": false,
+     "struct_hash": "7c43116e8f275b8b59c1de65090163ac3f1b611a5df9ef8df78fc926b94cee60",
+     "suggestions": [],
+     "used_by": [
+      "RigidBody.inertiaTensor",
+      "RigidBody.rotationalKineticEnergy",
+      "RigidBody.rotationalKineticEnergy_eq_integral"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/ClassicalMechanics/RigidBody/Basic.lean",
+     "kind": "def",
+     "lines": 5,
+     "name": "RigidBody.inertiaTensor",
+     "private": false,
+     "struct_hash": "27c24f67dd5bb54ab3c7f944dbe1d935a3d817c2dd59bd3984f947cf90512246",
+     "suggestions": [],
+     "used_by": [
+      "RigidBody.rotationalKineticEnergy"
+     ],
+     "warnings": []
+    },
+    {
+     "file": "Physlib/ClassicalMechanics/RigidBody/KineticEnergy.lean",
+     "kind": "def",
+     "lines": 4,
+     "name": "RigidBody.rotationalKineticEnergy",
+     "private": false,
+     "struct_hash": "ead1dd291467a4473b52d917bfb5c11164f01fc767a1cefa77a6a4d88fda26a5",
+     "suggestions": [],
+     "used_by": [
+      "RigidBody.rotationalKineticEnergy_eq_integral"
+     ],
+     "warnings": []
+    }
+   ],
+   "root": "RigidBody.rotationalKineticEnergy_eq_integral",
+   "summary": {
+    "closure_decls": 1340,
+    "closure_lines": 8644,
+    "read_decls": 20,
+    "read_lines": 122
+   },
+   "warnings": []
+  }
+ ],
+ "toolchain": "4.36.0"
+}
