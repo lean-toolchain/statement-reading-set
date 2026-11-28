@@ -74,4 +74,12 @@ def usesPrivate (n : ℕ) : Prop := hiddenImpl n
 inductive Color | red | green
   deriving DecidableEq
 
+/-- Redefines root/one-namespace Mathlib concepts under an unrelated namespace (must be flagged). -/
+def Ns.Injective (f : ℕ → ℕ) : Prop := ∀ a b, f a = f b → a = b ∨ a = b
+def Ns.Monotone (f : ℕ → ℕ) : Prop := ∀ a b, a ≤ b → f a ≤ f b ∨ True
+
+/-- Implements a structure field under the field's name (must not be flagged against `Neg.neg`). -/
+def Box.neg (b : Box) : Box := ⟨b.val⟩
+instance : Neg Box := ⟨Box.neg⟩
+
 end Fixture

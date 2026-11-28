@@ -13,7 +13,8 @@ lake build Fixture srs-core >/dev/null
 
 THMS=(Fixture.mathlibOnly Fixture.usesIdentical Fixture.usesNearCopy Fixture.usesInstance
       Fixture.usesNice Fixture.usesMutual "Fixture.usesMutual'" Fixture.usesNotation
-      Fixture.usesAuxNames Fixture.usesSynonym Fixture.usesBox "Fixture.usesPrivate'" Fixture.usesDeriving)
+      Fixture.usesAuxNames Fixture.usesSynonym Fixture.usesBox "Fixture.usesPrivate'" Fixture.usesDeriving
+      Fixture.usesNsConcepts Fixture.usesBoxNeg)
 srs() { lake exe srs-core "$@" --repo "$FX" --workspace "$WS" --import Fixture --commit fixture; }
 srs read "${THMS[@]}" --format json --out "$OUT/a.json"
 srs read "${THMS[@]}" --format json --out "$OUT/b.json"

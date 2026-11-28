@@ -30,4 +30,8 @@ theorem usesPrivate' (n : ℕ) : usesPrivate n ∨ True := Or.inr trivial
 
 theorem usesDeriving : (Color.red == Color.green) = false := rfl
 
+theorem usesNsConcepts (f : ℕ → ℕ) : Ns.Injective f ∨ Ns.Monotone f ∨ True := Or.inr (Or.inr trivial)
+
+theorem usesBoxNeg (b : Box) : (-b).val = b.val := rfl
+
 end Fixture

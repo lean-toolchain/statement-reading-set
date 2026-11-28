@@ -79,6 +79,16 @@ def main(a_path, b_path):
     check(any(w["code"] == "name-clash" for i in r["read"] if i["name"] == "Fixture.Prime" for w in i["warnings"]),
           "name-clash: Fixture.Prime vs Nat.Prime is still reported")
 
+    r = R["Fixture.usesNsConcepts"]
+    rel = {i["name"]: [w["related"] for w in i["warnings"] if w["code"] == "name-clash"] for i in r["read"]}
+    check(rel.get("Fixture.Ns.Injective") == ["Function.Injective"],
+          f"name-clash: Ns.Injective is flagged against Function.Injective (got {rel.get('Fixture.Ns.Injective')})")
+    check(rel.get("Fixture.Ns.Monotone") == ["Monotone"],
+          f"name-clash: Ns.Monotone is flagged against root-level Monotone (got {rel.get('Fixture.Ns.Monotone')})")
+    r = R["Fixture.usesBoxNeg"]
+    clashes = [(i["name"], w["related"]) for i in r["read"] for w in i["warnings"] if w["code"] == "name-clash"]
+    check(clashes == [], f"name-clash: Box.neg implementing Neg.neg is not flagged (got {clashes})")
+
     r = R["Fixture.usesPrivate'"]
     hid = [i for i in r["read"] if "hiddenImpl" in i["name"]]
     check(len(hid) == 1 and hid[0]["name"] == "Fixture.hiddenImpl" and hid[0].get("private") is True,
